@@ -306,6 +306,12 @@ p = lr.predict_proba(x_test)[:, 1]
 import numpy
 numpy.where(p > 0.2, 1, 0)
 ~~~
+- LogisticRegression 의 하이퍼 파라미터를 찾아주는 옵션 LogisticRegressionCV 를 쓰면됨
+~~~
+from sklearn.linear_model import LogisticRegressionCV
+lr = LogisticRegressionCV(Cs=100)
+~~~
+
 
 
 
