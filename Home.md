@@ -187,7 +187,7 @@ d.save('실습-표포함.docx')
 - http://archive.ics.uci.edu/ml/index.php
 - 오늘 실습할 데이터 : https://archive.ics.uci.edu/ml/datasets/bank+marketing
 
-### 은행 마케팅 데이터 실습
+### 데이터 나누기, 은행 마케팅 데이터 실습
 - 이미 elice 에 올려놔서...
 - 구분자에 ';' 으로 해서 다시 읽으면 됨
 - .unique() 메소드를 실행하면 리스트에서 중복값은 제거하여 필터해준다.
@@ -202,3 +202,13 @@ for status in df['education'].unique():
     un.to_csv(status + '.csv')
 ~~~
 
+### 데이터 합치기
+~~~
+import os
+os.listdir()
+import glob
+glob.glob('*.csv')
+primary = pd.read_csv('primary.csv')
+secondary = pd.read_csv('secondary.csv')
+pd.concat([primary, secondary], axis=0)
+~~~
