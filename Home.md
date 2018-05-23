@@ -132,4 +132,51 @@ ls.fit(x, y)
 r2_score(y, ls.predict(x))
 ~~~
 
+## 보고서 자동 생성
+- pptx 나 docx 를 만드는 방법
+### 설치
+~~~
+pip install firstaid
+~~~
 
+### pptx 사용
+- .add() 메서드의 title= 옵션을 사용해 슬라이드 제목을 입력
+- content1= 옵션으로 내용을 채울 수 있다
+- .add() 의 content2= 옵션까지 사용하면, content1 에 넣은 자료는 왼쪽에 배치되며 content2 에 넣은 자료는 오른쪽에 배치된다
+- firstaid 는 간단한 장표 추가정도만 되고 강력한 기능이용시엔 python-pptx 를 활용해야 함
+* https://python-pptx.readthedocs.io/en/latest/
+~~~
+from firstaid.pptx import PPTX
+p = PPTX()
+p.add(title='제목입니다', content1=['첫 문장입니다', '두번째 문장입니다'])
+
+p.add(title='제목입니다', content1=['첫 문장입니다', '두번째 문장입니다'], content2=['first sentence', 'second sentence'])
+p.save('실습.pptx')
+~~~
+- python-pptx 활용
+~~~
+from pptx import Presentation
+prs = Presentation('실습.pptx')
+title_slide_layout = prs.slide_layouts[0]
+slide = prs.slides.add_slide(title_slide_layout)
+title = slide.shapes.title
+subtitle = slide.placeholders[1]
+
+title.text = "Hello, World!"
+subtitle.text = "python-pptx was here!"
+
+prs.save('실습2.pptx')
+~~~
+
+### docx 사용
+~~~
+from firstaid.docx import DOCX
+d = DOCX()
+d.add(content=['워드문서','보고서'])
+d.save('실습.docx')
+~~~
+- 표포함
+~~~
+d.add(df)
+d.save('실습-표포함.docx')
+~~~
