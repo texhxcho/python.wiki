@@ -232,6 +232,9 @@ for chunk in test_df:
 age
 count
 age /count
+
+for chunk in test_df:
+    print(chunk.head())
 ~~~
 
 
