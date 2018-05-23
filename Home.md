@@ -117,3 +117,10 @@ model.predict()
 from sklearn.metrics import r2_score
 r2_score(y, model.predict(x))
 ~~~
+- knn 으로 똑같이 해보자
+~~~
+from sklearn.neighbors import KNeighborsRegressor
+knn = KNeighborsRegressor(n_neighbors=5)
+knn.fit(x, y)
+r2_score(y, knn.predict(x))
+~~~
