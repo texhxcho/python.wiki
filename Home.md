@@ -280,12 +280,15 @@ x_train, x_test, y_train, y_test = train_test_split(x, y)
 from sklearn.linear_model import LogisticRegression
 lr = LogisticRegression()
 lr.fit(x_train, y_train)
-y_pred = lr.predict(x_test)
+lr.predict(x_test)
+from sklearn.metrics import accuracy_score
+accuracy_score(y_test, lr.predict(x_test))
 ~~~
 - train 10% 로만 할때 test_size = 1 을 설정
 ~~~
 train_test_split(x, y, test_size = 1)
 ~~~
+- LogisticRegression 은 0 이나 1인 경우, 비가온다/비가오지 않는다 확률, Yes/No 인 경우
 
 
 
