@@ -67,6 +67,8 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 res = smf.ols(formula='Crime_prop ~ Literacy + Wealth + Distance', data=df).fit()
 print(res.summary())
+res = smf.ols(formula='Crime_pers ~ Donations + Infants + Suicides', data=df).fit()
+print(res.summary())
 ~~~
 
 ### 시각화 (matplotlib, seaborn)
