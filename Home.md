@@ -203,6 +203,7 @@ for status in df['education'].unique():
 ~~~
 
 ### 데이터 합치기
+- concat axis = 0 이면 아래로, axis = 1 이면 오른쪽 옆으로 붙여라
 ~~~
 import os
 os.listdir()
