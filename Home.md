@@ -34,5 +34,21 @@ Welcome to the python wiki!
 - 1~2줄로 쉽게 적용이 가능함
 * http://scikit-learn.org/stable/index.html
 
-## 
+### 자료 가져오기 (pandas)
+~~~
+import pandas as pd # pandas 를 pd 로 불러온다.
+url = 'https://vincentarelbundock.github.io/Rdatasets/csv/HistData/Guerry.csv'
+original_df = pd.read_csv(url)
+original_df = pd.read_csv(url, index_col=0)
+# `index_col=0`은 첫 열을 index로 지정
+original_df.head()
+original_df.dropna(inplace=True)
+~~~
+- head() 로 데이터프레임의 첫 5행을 확인할 수 있다. .head() 에 특정 숫자를 넘겨주면 해당 숫자 만
+큼의 행을 출력한다.
+- .tail() 은 .head() 와 반대로 자료의 끝부분을 확인해볼 수 있다.
+- 86번째 행의 "Region" 열에 NaN 이 보인다. NaN 은 'Not-a-Number'의 줄임말로 값이 없다는 뜻
+- 이를 .dropna() 메소드로 제거해보자. inplace=True 옵션을 넘겨주면 실행결과를 현재 변수에 다시 저장한다. 데이터의 빠진 부분을 없앨 수 있다
+
+### OLS 회귀분석 (statsmodels)
 
