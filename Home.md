@@ -43,6 +43,8 @@ original_df = pd.read_csv(url, index_col=0)
 # `index_col=0`은 첫 열을 index로 지정
 original_df.head()
 original_df.dropna(inplace=True)
+df = original_df[['Crime_prop', 'Literacy', 'Wealth', 'Distance']]
+# 이 중 재산범죄, 문해율, 재산순위, 수도까지의 거리에 대한 자료만 선택해서 다른 데이터 프레임으로 저장
 ~~~
 - head() 로 데이터프레임의 첫 5행을 확인할 수 있다. .head() 에 특정 숫자를 넘겨주면 해당 숫자 만
 큼의 행을 출력한다.
@@ -51,4 +53,6 @@ original_df.dropna(inplace=True)
 - 이를 .dropna() 메소드로 제거해보자. inplace=True 옵션을 넘겨주면 실행결과를 현재 변수에 다시 저장한다. 데이터의 빠진 부분을 없앨 수 있다
 
 ### OLS 회귀분석 (statsmodels)
+~~~
 
+~~~
