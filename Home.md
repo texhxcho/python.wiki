@@ -240,8 +240,57 @@ for chunk in test_df:
 # 예측모형
 ## 데이터 블러오기
 - 헌혈관련 데이터
+- https://archive.ics.uci.edu/ml/datasets/Blood+Transfusion+Service+Center
 ~~~
-https://archive.ics.uci.edu/ml/datasets/Blood+Transfusion+Service+Center
+url = 'https://archive.ics.uci.edu/ml/machine-learning-databases/blood-transfusion/transfusion.data'
+df = pd.read_csv(url)
+df.head()
 ~~~
+- .iloc[] 을 이용하여 원하는 부분을 선택할 수 있다. .iloc[행 번호, 열 번호] 식으로 넘겨주면 된다. 열 번호를 안 넘겨주면 전체 행만 선택되어서 나온다.
+~~~
+df.iloc[0]
+~~~
+- 이번엔 모든 행의 첫 번째 열을 선택해보자.
+- 간략히 보기 위해 .head()로 본다.
+~~~
+df.iloc[:, 0].head()
+~~~
+- .iloc[-1] 로 마지막 컬럼을 선택
+~~~
+df.iloc[:,-1]
+~~~
+- 0 컬럼부터 4 컬럼 까지 출력
+~~~
+df.iloc[:, 0:4]
+df.iloc[:, :-1]
+~~~
+- 마지막 컬럼을 제외한 모든 컬럼을 선택
+~~~
+x = df.iloc[:, :-1]
+~~~
+- .iloc[-1] 로 마지막 컬럼을 선택하여 y 에 저장한다.
+~~~
+y = df.iloc[:,-1]
+~~~
+- train
+- test_size 옵션을 안넘겨주면 기본값으로 학습 데이터 75 %, 테스트 데이터 25 %로 나눠진다.
+~~~
+from sklearn.model_selection import train_test_split
+x_train, x_test, y_train, y_test = train_test_split(x, y)
+from sklearn.linear_model import LogisticRegression
+lr = LogisticRegression()
+lr.fit(x_train, y_train)
+y_pred = lr.predict(x_test)
+~~~
+- train 10% 로만 할때 test_size = 1 을 설정
+~~~
+train_test_split(x, y, test_size = 1)
+~~~
+
+
+
+
+
+
 
 
