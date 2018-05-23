@@ -218,3 +218,20 @@ for fn in glob.glob('*.csv'):
     df = pd.read_csv(fn)
     dfs.append(df)
 ~~~
+
+### 사이즈가 큰 데이터
+- 파일 용량이 너무 큰 경우, 파일을 여러 부분으로 나눠서 가져올 수 있다.
+~~~
+age = 0
+count = 0
+test_df = pd.read_csv('/elice/data/bank.csv', chunksize=1000, sep=';')
+for chunk in test_df:
+    age = age + chunk['age'].sum()
+    count = count + len(chunk)
+
+age
+count
+age /count
+~~~
+
+
