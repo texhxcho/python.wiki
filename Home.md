@@ -57,6 +57,11 @@ df.to_excel('data.xlsx')
 - 이를 .dropna() 메소드로 제거해보자. inplace=True 옵션을 넘겨주면 실행결과를 현재 변수에 다시 저장한다. 데이터의 빠진 부분을 없앨 수 있다
 
 ### OLS 회귀분석 (statsmodels)
+#### 회귀분석(regression) 이란?
+- 
+#### OLS 회귀분석이란?
+- 선형모델이 맞지도 않지만 딱히 많이 틀리지도 않다 그래서 선형모델(직선)을 제일 많이 사용하게 된다
+- OLS 회귀분석 : 추세선(어떤 기준선) 기준 데이터 오차를 가장 줄이는 방법
 ~~~
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
