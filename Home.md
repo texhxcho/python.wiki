@@ -1,5 +1,7 @@
 Welcome to the python wiki!
 
+[강의PDF](https://elicestatic2.azureedge.net/api/file/17ae94a1d10943eb8e307d82911cdd50?sv=2017-04-17&sr=b&rscc=public%2C+max-age%3D10800&rscd=inline%3B+filename%3D%22Python%25EC%259D%2584%2520%25ED%2599%259C%25EC%259A%25A9%25ED%2595%259C%2520Data%2520%25EB%25B6%2584%25EC%2584%259D%25EC%258B%25A4%25EC%258A%25B5_%25EA%25B0%2595%25EC%259D%2598%25EC%259E%2590%25EB%25A3%258C.pdf%22&rsct=application%2Fpdf&st=2018-05-23T02%3A50%3A00Z&se=2018-05-23T06%3A10%3A00Z&sp=r&spr=https&sig=IHfBoLYONyxG%2FmjMOJw05p9zg1r3Q%2BllLS841YErMTo%3D&filename=Python%EC%9D%84+%ED%99%9C%EC%9A%A9%ED%95%9C+Data+%EB%B6%84%EC%84%9D%EC%8B%A4%EC%8A%B5_%EA%B0%95%EC%9D%98%EC%9E%90%EB%A3%8C.pdf)
+
 # Python 으로 데이터 분석
 ## jupyter 노트북 사용
 ### colab 에서도 jupyter 와 유사하게 구성되어 있음
@@ -98,4 +100,5 @@ sns.regplot('Wealth', 'Crime_prop', df, color='blue')
 plt.subplot(1, 3, 3)
 sns.regplot('Distance', 'Crime_prop', df, color='green')
 ~~~
+
 
