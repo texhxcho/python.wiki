@@ -289,9 +289,23 @@ accuracy_score(y_test, lr.predict(x_test))
 train_test_split(x, y, test_size = 1)
 ~~~
 - LogisticRegression 은 0 이나 1인 경우, 비가온다/비가오지 않는다 확률, Yes/No 인 경우
-
-
-
+- KNeighborsClassifier 를 사용해보자
+~~~
+from sklearn.neighbors import KNeighborsClassifier
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(x_train, y_train)
+accuracy_score(y_test, knn.predict(x_test))
+~~~
+- predict_proba 를 쓰면 확률이 나오게 된다
+~~~
+knn.predict_proba(x_test)
+~~~
+- numpy 를 이용해 0.2 보다 큰경우 헌혈한것이다 라고 보면
+~~~
+p = lr.predict_proba(x_test)[:, 1]
+import numpy
+numpy.where(p > 0.2, 1, 0)
+~~~
 
 
 
