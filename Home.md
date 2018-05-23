@@ -31,6 +31,8 @@ Welcome to the python wiki!
 ### scikit-learn
 - Python 에서 데이터분석을 할 때 장정이다 하면 scikit-learn 이라고 할 수 있다
 - 통계에서는 R 이 강하지만, 머신러닝에서 R 이 좀 약함
+- 1~2줄로 쉽게 적용이 가능함
+* http://scikit-learn.org/stable/index.html
 
 ## 
 
