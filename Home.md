@@ -99,6 +99,21 @@ sns.regplot('Wealth', 'Crime_prop', df, color='blue')
 # 1 x 3 그래프 배열에서 세 번째 그래프 
 plt.subplot(1, 3, 3)
 sns.regplot('Distance', 'Crime_prop', df, color='green')
+
+df.plot('Literacy', 'Crime_prop', kind='scatter',color='red')
+df.plot('Wealth', 'Crime_prop', kind='scatter', color='blue')
 ~~~
 
-
+### 예측 (scikit-learn)
+- .fit() 을 통하여 학습자료와 정답자료를 학습시킨다.
+- 모형에 .predict() 메소드 실행하여 예측할 수 있다.
+~~~
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+x = df[['Literacy', 'Wealth', 'Distance']] # 학습 자료
+y = df['Crime_prop'] # 정답 자료
+model = LinearRegression()
+model.predict()
+from sklearn.metrics import r2_score
+r2_score(y, model.predict(x))
+~~~
