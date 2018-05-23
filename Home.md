@@ -14,6 +14,7 @@ Welcome to the python wiki!
 - 예) 은행의 카드 데이터 정보, 연령별 지역별 카드 발급수 등등인데 80장자리 보고서가 은행별로 다 다르므로 50개정도가 되면 4000장 자리 보고서가 된다
 - 위의 예의 경우 Pandas 로 만들면 만들때는 힘들지만 쉽게 만들수 있게 된다
 - 즉, Excel 로 하던 노가다성 작업을 빠르게 할수 있다
+* Pandas 내용은 여기를 참조 --> http://pandas.pydata.org/pandas-docs/stable/cookbook.html
 
 ### matplotlib
 - Python 시각화 도구, OPEN 소스
@@ -79,3 +80,4 @@ sns.regplot('Wealth', 'Crime_prop', df, color='blue')
 plt.subplot(1, 3, 3)
 sns.regplot('Distance', 'Crime_prop', df, color='green')
 ~~~
+
