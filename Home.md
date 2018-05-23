@@ -16,13 +16,21 @@ Welcome to the python wiki!
 - 즉, Excel 로 하던 노가다성 작업을 빠르게 할수 있다
 
 ### matplotlib
-- Python 시각화 도구
+- Python 시각화 도구, OPEN 소스
 - 예전에 full 옵션의 경우 소프트웨어가 1억정도 수준이라
 - matlab 을 흉내내서 만든 프로젝트임, 대학위주로 발전됨
 
 ### seaborn
+- matplotlib 사용이 좀 어려워서 matplotlib 을 좀더 쓰기 쉽게 만들어진 시각화툴임
+- 기본 default 옵션이 좋다
 
 ### statsmodels
+- 통계 다운 통계를 작업할 때 사용하는 라이브러리임
+- 선형 모델 등
 
 ### scikit-learn
+- Python 에서 데이터분석을 할 때 장정이다 하면 scikit-learn 이라고 할 수 있다
+- 통계에서는 R 이 강하지만, 머신러닝에서 R 이 좀 약함
+
+## 
 
