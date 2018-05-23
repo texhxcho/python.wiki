@@ -237,4 +237,11 @@ for chunk in test_df:
     print(chunk.head())
 ~~~
 
+# 예측모형
+## 데이터 블러오기
+- 헌혈관련 데이터
+~~~
+https://archive.ics.uci.edu/ml/datasets/Blood+Transfusion+Service+Center
+~~~
+
 
