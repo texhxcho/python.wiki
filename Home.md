@@ -71,6 +71,16 @@ res = smf.ols(formula='Crime_pers ~ Donations + Infants + Suicides', data=df).fi
 print(res.summary())
 ~~~
 
+#### 주변사람 평가하는 예제(내가 주변사람을 어떻게 생각하는지 분석하는 방법)
+- 엑셀에 우변에 넣을 평가항목을 넣는다
+  - 성실성
+  - 유머감각
+  - 잘웃어준다
+  - 얼마나 일하고 싶은가
+  - 주말에 만나서 놀고 싶은가
+- 왼쪽횡으로 사람이름을 넣는다
+
+
 ### 시각화 (matplotlib, seaborn)
 - .regplot() 은 데이터와 선형 회귀 모형을 그래프로 나타낸다.
 ~~~
