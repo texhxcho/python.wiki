@@ -180,3 +180,25 @@ d.save('실습.docx')
 d.add(df)
 d.save('실습-표포함.docx')
 ~~~
+
+#### 구글검색시 아래로 검색하면
+- 왠만한 종류의 예제 데이터를 구할 수 있는 곳
+- 검색 : uc irvine machine learning repository
+- http://archive.ics.uci.edu/ml/index.php
+- 오늘 실습할 데이터 : https://archive.ics.uci.edu/ml/datasets/bank+marketing
+
+### 은행 마케팅 데이터 실습
+- 이미 elice 에 올려놔서...
+- 구분자에 ';' 으로 해서 다시 읽으면 됨
+- .unique() 메소드를 실행하면 리스트에서 중복값은 제거하여 필터해준다.
+~~~
+df = pd.read_csv('/elice/data/bank.csv')
+df = pd.read_csv('/elice/data/bank.csv', ';')
+df['education'].unique()
+df[df['education'] == 'unknown']
+
+for status in df['education'].unique():
+    un = df[df['education'] == 'unknown']
+    un.to_csv(status + '.csv')
+~~~
+
