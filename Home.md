@@ -207,9 +207,14 @@ for status in df['education'].unique():
 ~~~
 import os
 os.listdir()
-import glob
-glob.glob('*.csv')
 primary = pd.read_csv('primary.csv')
 secondary = pd.read_csv('secondary.csv')
 pd.concat([primary, secondary], axis=0)
+
+import glob
+glob.glob('*.csv')
+dfs = []
+for fn in glob.glob('*.csv'):
+    df = pd.read_csv(fn)
+    dfs.append(df)
 ~~~
