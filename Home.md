@@ -124,3 +124,12 @@ knn = KNeighborsRegressor(n_neighbors=5)
 knn.fit(x, y)
 r2_score(y, knn.predict(x))
 ~~~
+- Lasso 로 똑같이 해보자
+~~~
+from sklearn.linear_model import Lasso
+ls = Lasso()
+ls.fit(x, y)
+r2_score(y, ls.predict(x))
+~~~
+
+
