@@ -313,6 +313,21 @@ lr = LogisticRegressionCV(Cs=100)
 ~~~
 
 
+### 1일차 최종 실습
+~~~
+import pandas as pd
+df = pd.read_csv('/elice/data/bank.csv', sep=';')
+x = df[['age', 'balance', 'previous']]
+y = df[['y']]
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+x_train, x_test, y_train, y_test = train_test_split(x, y)
+lr = LogisticRegression()
+lr.fit(x_train, y_train)
+accuracy_score(y_test, lr.predict(x_test))
+~~~
+
 
 
 
