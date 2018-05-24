@@ -630,3 +630,20 @@ knn = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [3, 9, 27]}, cv=5)
 knn.best_params_
 ~~~
 
+
+## 2일차 종합실습
+~~~
+import pandas as pd
+df = pd.read_csv('/elice/data/bank.csv', sep=";")
+groupedHousing = df.groupby('housing')
+housing_yes = groupedHousing['balance'].get_group('yes')
+housing_no = groupedHousing['balance'].get_group('no')
+housing_yes.mean()
+housing_no.mean()
+import statsmodels.api as sm
+sm.stats.ttest_ind(housing_yes, housing_no)
+import seaborn as sns
+sns.barplot('housing', 'balance', hue='marital', data=df, estimator=sum)
+import statsmodels.formula.api as smf
+smf.ols('duration ~ campaign + previous', df).fit().summary()
+~~~
