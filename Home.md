@@ -336,9 +336,10 @@ y = df.iloc[:, -1]
 from sklearn.model_selection import train_test_split
 x_train, x_test, y_train, y_test = train_test_split(x, y)
 from sklearn.linear_model import LogisticRegression
-lr = LogisticRegression
-
-
+lr = LogisticRegression()
+lr.fit(x_train, y_train)
+y_pred = lr.predict(x_test)
+lr.score(x_test, y_test)
 ~~~
 
 ## 지표
@@ -370,4 +371,12 @@ TP / TP + FN
   - 명절대비 서비스 폭주에 대한 대응
   - 날씨 폭풍 등의 재해는 재현도가 중요
 
-
+~~~
+from sklearn.metrics import confusion_matrix, classification_report
+confusion_matrix(y_test, y_pred)
+print(classification_report(y_test, y_pred))
+from sklearn.metrics import precision_score, recall_score, accuracy_score
+precision_score(y_test, y_pred)
+recall_score(y_test, y_pred)
+accuracy_score(y_test, y_pred)
+~~~
