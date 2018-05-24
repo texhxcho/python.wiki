@@ -484,3 +484,10 @@ sns.lmplot(x='sepal_length', y='sepal_width', data=iris, hue='species')
 ~~~
 
 - 그외 그래프 : python graph gallery 로 검색 : https://python-graph-gallery.com/
+
+- 데이터 추리는 방법
+~~~
+iris[iris['species'].str.contains('a$')]
+~~~
+
+
