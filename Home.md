@@ -441,5 +441,7 @@ model.fit().summary()
 model = smf.ols('speeding ~ alcohol + ins_losses', data)
 model.fit().summary()
 ~~~
+- 지금은 어떤 변수가 중요하나? 에 촛점이 맞춰줘 있는 설명이고 예측력을 높이는 것에 촛점이 맞춰저 있다면 좀 다르게 접근하는게 맞다
+
 
 
