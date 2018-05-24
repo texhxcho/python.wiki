@@ -328,7 +328,33 @@ lr.fit(x_train, y_train)
 accuracy_score(y_test, lr.predict(x_test))
 ~~~
 
+~~~
+import pandas as pd
+df = pd.read_csv('/elice/data/transfusion_data.csv')
+x = df.iloc[:, :-1]
+y = df.iloc[:, -1]
+from sklearn.model_selection import train_test_split
+x_train, x_test, y_train, y_test = train_test_split(x, y)
+from sklearn.linear_model import LogisticRegression
+lr = LogisticRegression
 
 
+~~~
 
-
+## 지표
+- 환자의 경우 99% 정상 환자에 관심이 있는게 아니라 1% 암환자에게 관심이 있는 것이다
+- 즉, 무조건 건강하다고 판명하는 의사는 99 accuracy 가 있지만 이사람한테 치료하려 가면 죽을수 있는 거죠
+~~~
+예측 양(P) 실제 양(P) -> True Positive
+예측 양(P) 실제 음(n) -> False Positive
+예측 음(n) 실제 양(P) -> False Negative
+예측 음(n) 실제 음(ㅜn) -> True Negative
+~~~
+- 정밀도(Precision) : 공무원 마인드는 문제가 되면 책임이 되므로, 허가를 내준것이 문제가 되지만 허가를 내주지 않는 건 별 문제가 않된다(갑질로 보일지라도)
+~~~
+TP / TP + FP
+~~~
+- 재현도(recall) : 메르스 같은 경우 recall 이 중요하다
+~~~
+TP / TP + FN
+~~~
