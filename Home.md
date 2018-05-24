@@ -441,3 +441,5 @@ model.fit().summary()
 model = smf.ols('speeding ~ alcohol + ins_losses', data)
 model.fit().summary()
 ~~~
+
+
