@@ -490,4 +490,68 @@ sns.lmplot(x='sepal_length', y='sepal_width', data=iris, hue='species')
 iris[iris['species'].str.contains('a$')]
 ~~~
 
+# 시계열 데이터
+- 데이터는 Peyton Manning 이라는 미식축구 선수의 매주 위키피디아 페이지 조회수를 모아놓은 것 이다.
+~~~
+import pandas as pd
+%matplotlib inline
+url = 'https://raw.githubusercontent.com/facebook/prophet/master/examples/example_wp_peyton_manning.csv'
+df = pd.read_csv(url)
+data = df[:100]
+data.plot()
+~~~
+- faceboot 의 Prophet 을 쓰려면 무조건 컬럼명이 ds, y 여야 한다
+- 그래서 아래처럼 컬럼명을 바꿀수 있다
+~~~
+df.columns = ['date', 'view']
+~~~
+- 날짜 형태로 변경
+~~~
+df['ds'] = pd.to_datetime(df['ds'])
+~~~
+- 연도, 월만 알아본다
+~~~
+df['ds'].dt.year.head()
+df['ds'].dt.month.head()
+~~~
+- 연도만 그룹핑
+~~~
+years = df.groupby(df['ds'].dt.year)
+~~~
+- 연도로 그룹핑한 데이터만 그래프를 그려봄
+~~~
+group2008 = years.get_group(2008).set_index('ds')
+group2015 = years.get_group(2015).set_index('ds')
+group2008.plot()
+group2015.plot()
+~~~
+
+## 이동평균(구간의 평균)
+- 비트코인, 주식등의 시계열 데이터 등의 구간 평균
+- 데이터에 .rolling() 을 해보자. window=30 으로 하여 최근 30일 간의 이동평균을 구한다.
+- window 를 늘려서 그래프를 좀더 부드럽게 바꿀수 있다
+~~~
+df['y'].rolling(window=30).mean().plot()
+df['y'].rolling(window=90).mean().plot()
+~~~
+- 여려개를 동시에 그려보자
+~~~
+df['y30'] = df['y'].rolling(window=30).mean()
+df['y90'] = df['y'].rolling(window=90).mean()
+df.plot()
+~~~
+
+## Prophet
+### Prophet 설치
+- https://facebook.github.io/prophet/
+~~~
+pip install fbprophet
+~~~
+### 초기화
+~~~
+from fbprophet import Prophet
+import numpy as np
+import pandas as pd
+~~~
+
 
