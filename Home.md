@@ -401,3 +401,43 @@ sns.barplot('sex', 'tip', data=tips, ci=None, palette=['red', 'yellow'])
 - 오차 막대 지우려면 seaborn 홈페이지에서 api 목록에서 barplot 을 찾은후 예제를 보고 접근하면 됨.
 - 막대의 색깔 바꾸기
 
+~~~
+import statsmodels.api as sm
+grouped = tips.groupby('sex')
+male = grouped['tip'].get_group('Male')
+female = grouped['tip'].get_group('Female')
+sm.stats.ttest_ind(male, female)
+
+~~~
+
+# 변수의 영향력
+- OLS 를 사용해 속도와 알코올 농도의 상관관계를 살펴보자
+- 종속변수, ~ 그리고 독립변수
+~~~
+import seaborn as sns
+data = sns.load_dataset('car_crashes')
+import statsmodels.formula.api as smf
+model = smf.ols('speeding ~ alcohol', data)
+result = model.fit()
+result.summary()
+~~~
+- 예를 들어 기존 사고 여부를 나타내는 'no_previous' 를 독립변수에 추가하고 싶다면
+~~~
+smf.ols('speeding ~ alcohol + no_previous', data).fit().summary()
+~~~
+
+- summury 의 지표 분석
+  - Adj. R-squared 는 클수록 좋고
+  - AIC, BIC 는 작을수록 좋은데
+  - 위의 경우 no_previous 추가하니 오히려 예측력이 떨어짐, 즉 no_previous 계수는 연관성이 적어 보임
+  - 이와 반대로 변수는 의미가 없을수 있지만 해당 모델에서 빼면 않되는 변수도 있다
+
+- 그러면 실습으로 not_distracted, ins_premium, ins_losses 를 하나씩 넣어보고 비교해 보자
+~~~
+model = smf.ols('speeding ~ alcohol + not_distracted', data)
+model.fit().summary()
+model = smf.ols('speeding ~ alcohol + ins_premium', data)
+model.fit().summary()
+model = smf.ols('speeding ~ alcohol + ins_losses', data)
+model.fit().summary()
+~~~
