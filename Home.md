@@ -445,5 +445,13 @@ model.fit().summary()
 
 - PAC Theory : 아마도 이렇게 하면 대충 맞을 거야
 
+## 회귀선 없애기
+~~~
+import seaborn as sns
+data = sns.load_dataset('car_crashes')
+sns.regplot(x='alcohol', y='speeding', data=data)
+sns.regplot('alcohol', 'speeding', data=data, fit_reg=False)
+sns.regplot('alcohol', 'speeding', data=data, scatter_kws={'color' : 'red'}, line_kws={'color' : 'orange'})
+~~~
 
-
+- 그외의 선 속성 바꾸기 : https://matplotlib.org/2.0.2/api/lines_api.html
