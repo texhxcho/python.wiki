@@ -455,3 +455,32 @@ sns.regplot('alcohol', 'speeding', data=data, scatter_kws={'color' : 'red'}, lin
 ~~~
 
 - 그외의 선 속성 바꾸기 : https://matplotlib.org/2.0.2/api/lines_api.html
+~~~
+sns.regplot('alcohol', 'speeding', data=data,
+            scatter_kws={'color' : 'red'},
+            line_kws={'color' : 'orange', 'linestyle':'dashdot'})
+~~~
+
+- 점 속성 바꾸기 : https://matplotlib.org/api/_as_gen/matplotlib.pyplot.scatter.html
+~~~
+sns.regplot('alcohol', 'speeding', data=data,
+            scatter_kws={'color' : 'red', 's':500},
+            marker='*',
+            line_kws={'color' : 'orange', 'linestyle':'dashdot', 'alpha' : 5})
+sns.regplot('alcohol', 'speeding', data=data,
+            scatter_kws={'color' : 'red', 's':500},
+            marker='p',
+            line_kws={'color' : 'orange', 'linestyle':'dashdot', 'alpha' : 5})
+~~~
+
+- 세개의 변수를 사용할때는 .lmplot() 을 사용한다.
+- lmplot 에도 마찬가지로 데이터 프레임을 넣고 사용할열의이름을 x 와 y 에지정한다.
+- 추가로 hue= 라는값에원하는 열의이름을 명시할수있다.
+- hue 는, 계열을 의미한다. 여기에는, 붓꽃의 종을 나타내는 species 를 넣 어보자.
+~~~
+iris = sns.load_dataset('iris')
+sns.regplot(x='sepal_length', y='sepal_width', data=iris)
+sns.lmplot(x='sepal_length', y='sepal_width', data=iris, hue='species')
+~~~
+
+- 그외 그래프 : python graph gallery 로 검색 : https://python-graph-gallery.com/
