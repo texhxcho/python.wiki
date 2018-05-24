@@ -590,3 +590,5 @@ m2.fit(df)
 forecast = m2.predict(future)
 m2.plot_components(forecast)
 ~~~
+- 시계열 데이터는 랜덤하게 train, test 데이터를 나누지 않고, 특정 구간을 잘라서 train, test 데이터를 나눈다 : 당연히 그래야 겠지
+  - 랜덤하게 데이터를 학습해야 의미가 없다
