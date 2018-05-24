@@ -621,4 +621,12 @@ forecast = m.fit(df).predict(future)
 m.plot_components(forecast);
 ~~~
 
+## 교차검증
+- GridSearchCV 를 사용함
+- 3, 9, 27 을 3번 해봐라, 데이터는 5
+~~~
+from sklearn.model_selection import GridSearchCV
+knn = GridSearchCV(KNeighborsClassifier(), {'n_neighbors': [3, 9, 27]}, cv=5)
+knn.best_params_
+~~~
 
