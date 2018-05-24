@@ -392,7 +392,10 @@ grouped = tips.groupby('sex')
 grouped.get_group('Male').head()
 grouped['tip'].mean()
 sns.barplot('sex', 'tip', data=tips)
+sns.barplot('sex', 'tip', data=tips, ci=0)
 ~~~
 - 매번 오차를 얘기하는데 샘플이라 그렇다, 통계에서는 항상 샘플이기 때문이다
 - 학교 성적도 역시 실력의 샘플이다(시험을 잘 볼때도 있고 못볼때도 있기 때문이다)
-- 
+- 오차 막대 지우려면 seaborn 홈페이지에서 api 목록에서 barplot 을 찾은후 예제를 보고 접근하면 됨.
+
+
