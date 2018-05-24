@@ -552,6 +552,41 @@ pip install fbprophet
 from fbprophet import Prophet
 import numpy as np
 import pandas as pd
+
+url = "https://raw.githubusercontent.com/facebook/prophet/master/examples/example_wp_peyton_manning.csv"
+df = pd.read_csv(url)
+df['y'] = np.log(df['y'])
+df.tail()
+sns.distplot(np.log(df['y']))
+
+m = Prophet()
+m.fit(df)
 ~~~
-
-
+- 미래의 dataframe 을 미리 만들어보자.
+- .make_future_dataframe() 함수에 periods 라는 옵션으로 데이터프레임을 만들어 놓을 수 있다.
+- periods=365 로 지정해놓으면 1년, 365일만큼의 데이터프레임 이 더 생성된다.
+~~~
+future = m.make_future_dataframe(periods=365)
+future.head()
+~~~
+- Prophet 모델 뒤에 .predict() 를 하여 예측 모형을 만들어보자.
+- .predict() 에 기존에 생성한 future 변수를 넘겨준다
+- 그래프에서 검은 점은 실제 값을 의미하고, 파란선 은 m.predict(future) 로 구한 예측값을 의미한다. 파란 음영으로 된 부분은 신뢰구간을 의미한다.
+~~~
+forecast = m.predict(future)
+future.shape
+forecast.tail()
+m.plot(forecast)
+~~~
+- .plot_components() 를 확인하면 기본 값으로 추세, 연간 패턴, 주간 패턴을 보여준다.
+~~~
+m.plot_components(forecast)
+~~~
+## Seasonality
+~~~
+m2 = Prophet()
+m2.add_seasonality(name='monthly', period=30.5, fourier_order=5)
+m2.fit(df)
+forecast = m2.predict(future)
+m2.plot_components(forecast)
+~~~
