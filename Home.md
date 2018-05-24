@@ -580,7 +580,7 @@ m.plot(forecast)
 ~~~
 - .plot_components() 를 확인하면 기본 값으로 추세, 연간 패턴, 주간 패턴을 보여준다.
 ~~~
-m.plot_components(forecast)
+m.plot_components(forecast);
 ~~~
 ## Seasonality
 ~~~
@@ -588,7 +588,37 @@ m2 = Prophet()
 m2.add_seasonality(name='monthly', period=30.5, fourier_order=5)
 m2.fit(df)
 forecast = m2.predict(future)
-m2.plot_components(forecast)
+m2.plot_components(forecast);
 ~~~
 - 시계열 데이터는 랜덤하게 train, test 데이터를 나누지 않고, 특정 구간을 잘라서 train, test 데이터를 나눈다 : 당연히 그래야 겠지
-  - 랜덤하게 데이터를 학습해야 의미가 없다
+  - 랜덤하게 데이터를 학습해 봐야 의미가 없다
+
+## Holidays and Special Events
+- 비주기적으로 반복되지만 반복은 되는 그런날 "슈퍼볼" 때는 급격하게 많은 조회수를 기록하게 된다, 꼭 휴일이 아니더라도
+~~~
+datetimes = pd.to_datetime([
+'2008-01-13', '2009-01-03', '2010-01-16', '2010-01-24', '2010-02-07', '2011-01-08', '2013-01-12', '2014-01-12', '2014-01-19', '2014-02-02', '2015-01-11', '2016-01-17', '2016-01-24', '2016-02-07'
+])
+
+
+playoffs = pd.DataFrame({'holiday': 'playoff', 'ds': datetimes,
+    'lower_window': 0,
+    'upper_window': 1,})
+
+playoffs
+
+superbowls = pd.DataFrame({
+'holiday': 'superbowl',
+'ds': pd.to_datetime(['2010-02-07', '2014-02-02', '2016-02-07']), 'lower_window': 0,
+'upper_window': 1,})
+holidays = pd.concat((playoffs, superbowls))
+
+holidays
+
+m = Prophet(holidays=holidays)
+forecast = m.fit(df).predict(future)
+
+m.plot_components(forecast);
+~~~
+
+
